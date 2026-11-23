@@ -369,6 +369,7 @@ static bool X11_VideoInit(SDL_VideoDevice *_this)
     GET_ATOM(WM_DELETE_WINDOW);
     GET_ATOM(WM_NAME);
     GET_ATOM(WM_TRANSIENT_FOR);
+    GET_ATOM(WM_STATE);
     GET_ATOM(_NET_WM_STATE);
     GET_ATOM(_NET_WM_STATE_HIDDEN);
     GET_ATOM(_NET_WM_STATE_FOCUSED);
@@ -471,12 +472,6 @@ void X11_VideoQuit(SDL_VideoDevice *_this)
     if (data->xsettings_window) {
         X11_XDestroyWindow(data->display, data->xsettings_window);
     }
-
-#ifdef X_HAVE_UTF8_STRING
-    if (data->im) {
-        X11_XCloseIM(data->im);
-    }
-#endif
 
     X11_QuitXinput2(_this);
     X11_QuitModes(_this);
